@@ -42,12 +42,15 @@ def _update_readme(names: dict[str, str]) -> None:
     text = README.read_text(encoding="utf-8")
     for panel, versioned in names.items():
         tag = re.compile(rf'<img[^>]*src="assets/{panel}(?:-[0-9a-f]{{10}})?\.svg"[^>]*>')
-        found = tag.findall(text)
-        if not found:
-            continue
-        fresh = re.sub(r'src="[^"]*"', f'src="assets/{versioned}"', found[0], count=1)
-        text = tag.sub("", text)
-        text = text.replace(found[0], fresh, 1)
+        seen: list[bool] = []
+
+        def rewrite(match: re.Match[str], seen: list[bool] = seen) -> str:
+            if seen:
+                return ""
+            seen.append(True)
+            return re.sub(r'src="[^"]*"', f'src="assets/{versioned}"', match.group(0), count=1)
+
+        text = tag.sub(rewrite, text)
 
     README.write_text(text, encoding="utf-8")
 
