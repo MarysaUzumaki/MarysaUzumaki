@@ -258,12 +258,17 @@ def _weekchart(days: list[int], x0: int, y0: int, width: int, height: int) -> st
     bar = (width - gap * (len(weeks) - 1)) / len(weeks)
     parts = []
     for index, total in enumerate(weeks):
-        h = max(2.0, height * (total / peak))
+        # Нулевая неделя: ни столбца, ни минимальной высоты. Раньше такие
+        # недели давали пунктирную полосу из точек в 2 пикселя.
+        if total == 0:
+            continue
+        h = max(3.0, height * (total / peak))
         x = x0 + index * (bar + gap)
-        color = ICE if index >= len(weeks) - 12 else CYAN
+        recent = index >= len(weeks) - 12
+        color = ICE if recent else CYAN
         parts.append(
             f'<rect x="{x:.1f}" y="{y0 + height - h:.1f}" width="{bar:.1f}" height="{h:.1f}" '
-            f'rx="1" fill="{color}" fill-opacity="{0.9 if index >= len(weeks) - 12 else 0.33}"/>'
+            f'rx="1" fill="{color}" fill-opacity="{0.9 if recent else 0.33}"/>'
         )
     return "\n".join(parts)
 
