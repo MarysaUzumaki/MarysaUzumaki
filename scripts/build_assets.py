@@ -35,15 +35,20 @@ def _write_versioned(name: str, payload: str) -> str:
 
 
 def _update_readme(names: dict[str, str]) -> None:
+    """Ставит актуальные ссылки и убирает дубли, оставшиеся от слияний."""
     if not README.is_file():
         return
+
     text = README.read_text(encoding="utf-8")
-    for name, versioned in names.items():
-        text = re.sub(
-            rf'src="assets/{name}(?:-[0-9a-f]{{10}})?\.svg"',
-            f'src="assets/{versioned}"',
-            text,
-        )
+    for panel, versioned in names.items():
+        tag = re.compile(rf'<img[^>]*src="assets/{panel}(?:-[0-9a-f]{{10}})?\.svg"[^>]*>')
+        found = tag.findall(text)
+        if not found:
+            continue
+        fresh = re.sub(r'src="[^"]*"', f'src="assets/{versioned}"', found[0], count=1)
+        text = tag.sub("", text)
+        text = text.replace(found[0], fresh, 1)
+
     README.write_text(text, encoding="utf-8")
 
 
