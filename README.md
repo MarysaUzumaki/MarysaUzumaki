@@ -4,7 +4,7 @@
 
 </div>
 
-<img src="assets/stats-0651df1a88.svg" alt="Live GitHub telemetry" width="100%">
+<img src="assets/stats-e0d8a5950e.svg" alt="Live GitHub telemetry" width="100%">
 
 <table>
 <tr>
@@ -65,7 +65,7 @@ Telegram-бот, который коммитит и пушит за вас. Сч
 </tr>
 </table>
 
-<img src="assets/constellation-4794fb3f28.svg" alt="Repository map" width="100%">
+<img src="assets/constellation-85cd508233.svg" alt="Repository map" width="100%">
 
 ---
 

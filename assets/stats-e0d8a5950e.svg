@@ -22,25 +22,24 @@
 </g>
 <line x1="42" y1="56" x2="1158" y2="56" stroke="url(#sedge)"/>
 <g class="mono">
-  <text x="42" y="126" font-size="46" font-weight="700" fill="#eaf8fb">5</text>
-  <text x="42" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">REPOS</text>
-  <text x="180" y="126" font-size="46" font-weight="700" fill="#eaf8fb">0</text>
-  <text x="180" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">STARS</text>
-  <text x="300" y="126" font-size="46" font-weight="700" fill="#eaf8fb">&#183;</text>
-  <text x="300" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">COMMITS/Y</text>
-  <text x="470" y="126" font-size="46" font-weight="700" fill="#a5f3fc">0</text>
-  <text x="470" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">STREAK</text>
-  <text x="600" y="126" font-size="46" font-weight="700" fill="#f472b6">0</text>
-  <text x="600" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">YEAR TOTAL</text>
+<text x="42" y="126" font-size="46" font-weight="700" fill="#eaf8fb">5</text><text x="42" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">REPOS</text>
+<text x="180" y="126" font-size="46" font-weight="700" fill="#eaf8fb">0</text><text x="180" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">STARS</text>
+<text x="300" y="126" font-size="46" font-weight="700" fill="#eaf8fb">0</text><text x="300" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">COMMITS/Y</text>
+<text x="430" y="126" font-size="46" font-weight="700" fill="#a5f3fc">0</text><text x="430" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">STREAK</text>
+<text x="556" y="126" font-size="46" font-weight="700" fill="#f472b6">0</text><text x="556" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">YEAR TOTAL</text>
 </g>
 <text x="42" y="204" class="mono" font-size="10" fill="#4a7180" letter-spacing="1.8">LANGUAGE MIX</text>
-<rect x="78.0" y="236" width="406.5" height="9" rx="3" fill="#f1e05a" opacity=".9"/>
-<rect x="486.5" y="236" width="9.4" height="9" rx="0" fill="#8b949e" opacity=".9"/>
-<rect x="497.9" y="236" width="2.0" height="9" rx="0" fill="#3572A5" opacity=".9"/>
-<text x="78" y="262" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#f1e05a">&#9632;</tspan>  JavaScript 97%</text>
-<text x="78" y="278" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#8b949e">&#9632;</tspan>  Other 3%</text>
-<text x="626" y="72" class="mono" font-size="10" fill="#4a7180" letter-spacing="2.2">CONTRIBUTION MAP / 52 WEEKS</text>
 
+<rect x="42.0" y="214" width="383.1" height="9" rx="3" fill="#f1e05a" opacity=".9"/>
+<rect x="427.1" y="214" width="8.8" height="9" rx="0" fill="#8b949e" opacity=".9"/>
+<rect x="437.9" y="214" width="2.1" height="9" rx="0" fill="#3572A5" opacity=".9"/>
+<text x="78" y="262" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#f1e05a">&#9632;</tspan>  JavaScript 96%</text>
+<text x="78" y="278" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#8b949e">&#9632;</tspan>  Other 3%</text>
+<text x="78" y="294" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#3572A5">&#9632;</tspan>  Python 1%</text>
+<text x="626" y="72" class="mono" font-size="10" fill="#4a7180" letter-spacing="2.2">CONTRIBUTION MAP / 52 WEEKS</text>
+<text x="626" y="118" class="mono" font-size="10" fill="#4a7180">quiet year / no contributions recorded</text>
+<text x="626" y="190" class="mono" font-size="10" fill="#4a7180" letter-spacing="2.2">WEEKLY VOLUME</text>
+<text x="626" y="236" class="mono" font-size="10" fill="#4a7180">no weekly activity</text>
 <line x1="626" y1="272" x2="1158" y2="272" stroke="#22d3ee" stroke-opacity=".12"/>
 <text x="626" y="292" class="mono" font-size="10" fill="#4a7180">BEST STREAK 0 DAYS</text>
 <text x="1158" y="292" class="mono" font-size="10" fill="#4a7180" text-anchor="end">FOLLOWERS 1</text>

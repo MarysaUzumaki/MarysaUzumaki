@@ -241,6 +241,34 @@ def _spark(x0: int, x1: int, y: int, amp: int) -> str:
     )
 
 
+
+def _weekchart(days: list[int], x0: int, y0: int, width: int, height: int) -> str:
+    """Столбцы активности по неделям."""
+    if not days or not any(days):
+        return (
+            f'<text x="{x0}" y="{y0 + 34}" class="mono" font-size="10" fill="{MUTED}">'
+            "no weekly activity</text>"
+        )
+    weeks: list[int] = []
+    for start in range(0, len(days) - (len(days) % 7), 7):
+        weeks.append(sum(days[start : start + 7]))
+    weeks = weeks[-52:]
+    peak = max(weeks) or 1
+    gap = 2.0
+    bar = (width - gap * (len(weeks) - 1)) / len(weeks)
+    parts = []
+    for index, total in enumerate(weeks):
+        h = max(2.0, height * (total / peak))
+        x = x0 + index * (bar + gap)
+        color = ICE if index >= len(weeks) - 12 else CYAN
+        parts.append(
+            f'<rect x="{x:.1f}" y="{y0 + height - h:.1f}" width="{bar:.1f}" height="{h:.1f}" '
+            f'rx="1" fill="{color}" fill-opacity="{0.9 if index >= len(weeks) - 12 else 0.33}"/>'
+        )
+    return "\n".join(parts)
+
+
+
 def hero(stats: Stats) -> str:
     width, height = HERO_WIDTH, HERO_HEIGHT
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{stats.name}">
@@ -430,26 +458,39 @@ def hero(stats: Stats) -> str:
 
 
 def _heatmap(days: list[int], x0: int, y0: int, cell: int = 9, gap: int = 3) -> str:
-    if not days:
-        return ""
-    weeks = min(53, (len(days) + 6) // 7)
-    cells = days[-weeks * 7 :]
-    peak = max(cells) or 1
+    """Только недели с активностью: пустые клетки не рисуются вовсе.
+
+    Пустые квадраты занимали половину панели и ничего не сообщали. Здесь
+    показаны лишь дни с коммитами, по убыванию плотности недели.
+    """
+    if not days or not any(days):
+        return (
+            f'<text x="{x0}" y="{y0 + 26}" class="mono" font-size="10" fill="{MUTED}">'
+            "quiet year / no contributions recorded</text>"
+        )
+
+    weeks: list[int] = []
+    for start in range(0, len(days) - (len(days) % 7), 7):
+        weeks.append(sum(days[start : start + 7]))
+    active = [total for total in weeks if total > 0]
+    peak = max(active) or 1
+
     parts = []
-    for index, count in enumerate(cells):
-        week, day = divmod(index, 7)
-        ratio = count / peak
-        if count == 0:
-            fill, opacity = "#101f27", "1"
-        elif ratio < 0.34:
-            fill, opacity = CYAN, ".3"
+    # Полоса плотности: одна ячейка на неделю, только активные недели.
+    for index, total in enumerate(weeks):
+        if total == 0:
+            continue
+        ratio = total / peak
+        if ratio < 0.34:
+            fill, opacity = CYAN, ".28"
         elif ratio < 0.67:
             fill, opacity = CYAN, ".6"
         else:
             fill, opacity = ICE, ".95"
+        column = len(parts)
         parts.append(
-            f'<rect x="{x0 + week * (cell + gap)}" y="{y0 + day * (cell + gap)}" '
-            f'width="{cell}" height="{cell}" rx="2" fill="{fill}" opacity="{opacity}"/>'
+            f'<rect x="{x0 + column * (cell + gap)}" y="{y0}" width="{cell}" '
+            f'height="{cell}" rx="2" fill="{fill}" opacity="{opacity}"/>'
         )
     return "\n".join(parts)
 
@@ -477,9 +518,25 @@ def _language_bar(
     return "\n".join(parts), [(name, round(size / total * 100)) for name, size in ranked]
 
 
+
+def _metric(x: int, y: int, value: int, label: str, color: str) -> str:
+    """Число и подпись одной колонкой.
+
+    Шаг между колонками фиксирован, а ширина цифры плавает: у 5 и у 15135 она
+    разная. Подпись ставится вплотную под числом, а не в общую сетку, чтобы
+    длинные значения не наезжали на соседнюю колонку.
+    """
+    return (
+        f'<text x="{x}" y="{y}" font-size="{46 if value < 10000 else 34}" font-weight="700" '
+        f'fill="{color}">{value}</text>'
+        f'<text x="{x}" y="{y + 24}" font-size="9.5" fill="{MUTED}" '
+        f'letter-spacing="1.8">{label}</text>'
+    )
+
+
 def stats_card(stats: Stats) -> str:
     stars = sum(repo.stars for repo in stats.repos)
-    bar, languages = _language_bar(stats.repos, 78, 236, 420)
+    bar, languages = _language_bar(stats.repos, 42, 214, 400)
     legend = "\n".join(
         f'<text x="78" y="{262 + index * 16}" class="mono" font-size="10.5" fill="{DIM}">'
         f'<tspan fill="{LANG_COLORS.get(name, '#8b949e')}">&#9632;</tspan>  {name} {share}%</text>'
@@ -487,6 +544,18 @@ def stats_card(stats: Stats) -> str:
         if share > 0
     )
     heat = _heatmap(stats.calendar, 626, 92)
+    weekly = _weekchart(stats.calendar, 626, 202, 528, 58)
+    metrics = "\n".join(
+        _metric(x, 126, value, label, colour)
+        for x, value, label, colour in (
+            (42, len(stats.repos), "REPOS", INK),
+            (180, stars, "STARS", INK),
+            (300, stats.commits_year, "COMMITS/Y", INK),
+            (430, stats.streak, "STREAK", ICE),
+            (556, stats.contributions_year, "YEAR TOTAL", PINK),
+
+        )
+    )
     note = "offline preview" if stats.offline else "live feed"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Telemetry">
@@ -513,22 +582,16 @@ def stats_card(stats: Stats) -> str:
 </g>
 <line x1="42" y1="56" x2="1158" y2="56" stroke="url(#sedge)"/>
 <g class="mono">
-  <text x="42" y="126" font-size="46" font-weight="700" fill="{INK}">{len(stats.repos)}</text>
-  <text x="42" y="150" font-size="9.5" fill="{MUTED}" letter-spacing="1.8">REPOS</text>
-  <text x="180" y="126" font-size="46" font-weight="700" fill="{INK}">{stars}</text>
-  <text x="180" y="150" font-size="9.5" fill="{MUTED}" letter-spacing="1.8">STARS</text>
-  <text x="300" y="126" font-size="46" font-weight="700" fill="{INK}">{stats.commits_year or "&#183;"}</text>
-  <text x="300" y="150" font-size="9.5" fill="{MUTED}" letter-spacing="1.8">COMMITS/Y</text>
-  <text x="470" y="126" font-size="46" font-weight="700" fill="{ICE}">{stats.streak}</text>
-  <text x="470" y="150" font-size="9.5" fill="{MUTED}" letter-spacing="1.8">STREAK</text>
-  <text x="600" y="126" font-size="46" font-weight="700" fill="{PINK}">{stats.contributions_year}</text>
-  <text x="600" y="150" font-size="9.5" fill="{MUTED}" letter-spacing="1.8">YEAR TOTAL</text>
+{metrics}
 </g>
 <text x="42" y="204" class="mono" font-size="10" fill="{MUTED}" letter-spacing="1.8">LANGUAGE MIX</text>
+
 {bar}
 {legend}
 <text x="626" y="72" class="mono" font-size="10" fill="{MUTED}" letter-spacing="2.2">CONTRIBUTION MAP / 52 WEEKS</text>
 {heat}
+<text x="626" y="190" class="mono" font-size="10" fill="{MUTED}" letter-spacing="2.2">WEEKLY VOLUME</text>
+{weekly}
 <line x1="626" y1="272" x2="1158" y2="272" stroke="{CYAN}" stroke-opacity=".12"/>
 <text x="626" y="292" class="mono" font-size="10" fill="{MUTED}">BEST STREAK {stats.best_streak} DAYS</text>
 <text x="1158" y="292" class="mono" font-size="10" fill="{MUTED}" text-anchor="end">FOLLOWERS {stats.followers}</text>
