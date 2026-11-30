@@ -243,35 +243,63 @@ def _spark(x0: int, x1: int, y: int, amp: int) -> str:
 
 
 def _weekchart(days: list[int], x0: int, y0: int, width: int, height: int) -> str:
-    """Столбцы активности по неделям."""
-    if not days or not any(days):
+    """52 недели активности с подписями месяцев.
+
+    Пустые недели остаются на своих местах как едва заметная базовая линия:
+    иначе график врёт, схлопывая год тишины в три столбца у правого края.
+    """
+    if not days:
+        return ""
+
+    weeks: list[int] = [
+        sum(days[start : start + 7]) for start in range(0, len(days) - (len(days) % 7), 7)
+    ]
+    weeks = weeks[-52:]
+    if not any(weeks):
         return (
             f'<text x="{x0}" y="{y0 + 34}" class="mono" font-size="10" fill="{MUTED}">'
-            "no weekly activity</text>"
+            "no weekly activity in the last year</text>"
         )
-    weeks: list[int] = []
-    for start in range(0, len(days) - (len(days) % 7), 7):
-        weeks.append(sum(days[start : start + 7]))
-    weeks = weeks[-52:]
-    peak = max(weeks) or 1
+
+    peak = max(weeks)
     gap = 2.0
     bar = (width - gap * (len(weeks) - 1)) / len(weeks)
-    parts = []
+    parts = [
+        f'<line x1="{x0}" y1="{y0 + height}" x2="{x0 + width}" y2="{y0 + height}" '
+        f'stroke="{CYAN}" stroke-opacity=".12"/>'
+    ]
+
     for index, total in enumerate(weeks):
-        # Нулевая неделя: ни столбца, ни минимальной высоты. Раньше такие
-        # недели давали пунктирную полосу из точек в 2 пикселя.
+        x = x0 + index * (bar + gap)
         if total == 0:
+            parts.append(
+                f'<rect x="{x:.1f}" y="{y0 + height - 1.5:.1f}" width="{bar:.1f}" '
+                f'height="1.5" rx=".75" fill="{MUTED}" fill-opacity=".28"/>'
+            )
             continue
         h = max(3.0, height * (total / peak))
-        x = x0 + index * (bar + gap)
         recent = index >= len(weeks) - 12
-        color = ICE if recent else CYAN
         parts.append(
             f'<rect x="{x:.1f}" y="{y0 + height - h:.1f}" width="{bar:.1f}" height="{h:.1f}" '
-            f'rx="1" fill="{color}" fill-opacity="{0.9 if recent else 0.33}"/>'
+            f'rx="1" fill="{ICE if recent else CYAN}" fill-opacity="{0.9 if recent else 0.4}">'
+            f'<title>{total} contributions</title></rect>'
         )
-    return "\n".join(parts)
 
+    # Подписи месяцев: одна на каждые 4.33 недели, сдвиг от сегодняшнего дня.
+    today = datetime.now(UTC)
+    month_labels = []
+    for back in range(11, -1, -1):
+        month = (today.month - back - 1) % 12 + 1
+        year = today.year - ((back + 1) // 12)
+        offset_months = (today.year - year) * 12 + (today.month - month)
+        week_index = len(weeks) - 1 - int(offset_months * 4.345)
+        if 0 <= week_index < len(weeks):
+            lx = x0 + week_index * (bar + gap)
+            month_labels.append(
+                f'<text x="{lx:.0f}" y="{y0 + height + 14}" class="mono" font-size="8" '
+                f'fill="{MUTED}" letter-spacing=".6">{month:02d}</text>'
+            )
+    return "\n".join([*parts, *month_labels])
 
 
 def hero(stats: Stats) -> str:
@@ -549,7 +577,7 @@ def stats_card(stats: Stats) -> str:
         if share > 0
     )
     heat = _heatmap(stats.calendar, 626, 92)
-    weekly = _weekchart(stats.calendar, 626, 202, 528, 58)
+    weekly = _weekchart(stats.calendar, 626, 194, 528, 52)
     metrics = "\n".join(
         _metric(x, 126, value, label, colour)
         for x, value, label, colour in (
