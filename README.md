@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Marysa Uzumaki" width="100%">
+<img src="assets/hero-609c926acc.svg" alt="Marysa Uzumaki" width="100%">
 
 </div>
 
-<img src="assets/stats.svg" alt="Live GitHub telemetry" width="100%">
+<img src="assets/stats-0651df1a88.svg" alt="Live GitHub telemetry" width="100%">
 
 <table>
 <tr>
@@ -32,7 +32,7 @@
 </tr>
 </table>
 
-<img src="assets/stack.svg" alt="Stack" width="100%">
+<img src="assets/stack-e1678a4e96.svg" alt="Stack" width="100%">
 
 ## Избранное
 
@@ -65,7 +65,7 @@ Telegram-бот, который коммитит и пушит за вас. Сч
 </tr>
 </table>
 
-<img src="assets/constellation.svg" alt="Repository map" width="100%">
+<img src="assets/constellation-4794fb3f28.svg" alt="Repository map" width="100%">
 
 ---
 

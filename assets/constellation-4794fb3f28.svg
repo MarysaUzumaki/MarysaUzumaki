@@ -11,13 +11,11 @@
 <style>.mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }</style>
 <rect x="1" y="1" width="1198" height="458" rx="14" fill="url(#cbg)"/>
 <rect x="1" y="1" width="1198" height="458" rx="14" fill="url(#cgrid)"/>
-
 <g class="mono" font-size="10" fill="#4a7180" letter-spacing="2.2">
   <text x="42" y="40">REPOSITORY MAP / ORBITAL VIEW</text>
   <text x="1158" y="40" text-anchor="end">5 NODES</text>
 </g>
 <line x1="42" y1="54" x2="1158" y2="54" stroke="#22d3ee" stroke-opacity=".12"/>
-
 <g fill="none" stroke="#22d3ee" stroke-opacity=".09"><ellipse cx="600.0" cy="268" rx="430" ry="150"/><ellipse cx="600.0" cy="268" rx="300" ry="104"/><ellipse cx="600.0" cy="268" rx="170" ry="58"/></g>
 <circle cx="600.0" cy="268" r="3" fill="#22d3ee" fill-opacity=".6">
   <animate attributeName="r" values="3;5;3" dur="3.6s" repeatCount="indefinite"/>
@@ -33,6 +31,5 @@
 <text x="378.0" y="348.0" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="middle">goldapple</text>
 <text x="175.6" y="376.7" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="middle">MarysaUzumaki</text>
 <text x="120.0" y="290.4" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="middle">testpilot</text>
-
 <rect x="1" y="1" width="1198" height="458" rx="14" fill="none" stroke="#22d3ee" stroke-opacity=".2" stroke-width="1.2"/>
 </svg>
