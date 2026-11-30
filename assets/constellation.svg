@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Repository constellation">
+<title>Repository constellation</title>
+<defs>
+  <radialGradient id="cbg" cx="50%" cy="50%" r="70%">
+    <stop offset="0%" stop-color="#0d1a20"/><stop offset="100%" stop-color="#05090c"/>
+  </radialGradient>
+  <pattern id="cgrid" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0V48" fill="none" stroke="#22d3ee" stroke-opacity=".03"/>
+  </pattern>
+</defs>
+<style>.m { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }</style>
+<rect x="1" y="1" width="1198" height="418" rx="16" fill="url(#cbg)"/>
+<rect x="1" y="1" width="1198" height="418" rx="16" fill="url(#cgrid)"/>
+<g fill="none" stroke="#22d3ee" stroke-opacity=".09">
+  <ellipse cx="600.0" cy="250" rx="400" ry="132"/>
+  <ellipse cx="600.0" cy="250" rx="270" ry="88"/>
+  <ellipse cx="600.0" cy="250" rx="140" ry="46"/>
+</g>
+<circle cx="600.0" cy="250" r="2.4" fill="#22d3ee" fill-opacity=".5"/>
+<text x="40" y="46" class="m" font-size="11" fill="#4e7581" letter-spacing="2.4">CONSTELLATION / REPOSITORIES BY LANGUAGE</text>
+<line x1="906.9" y1="287.0" x2="943.6" y2="343.2" stroke="#22d3ee" stroke-opacity="0.185" stroke-width="1"/>
+<line x1="348.4" y1="318.3" x2="180.8" y2="300.5" stroke="#22d3ee" stroke-opacity="0.073" stroke-width="1"/>
+<circle cx="600.0" cy="143.2" r="13.6" fill="#f1e05a" fill-opacity=".28" stroke="#f1e05a" stroke-width="1.2"><animate attributeName="r" values="13.6;15.3;13.6" dur="3.0s" repeatCount="indefinite"/></circle>
+<circle cx="906.9" cy="287.0" r="10.8" fill="#8b949e" fill-opacity=".28" stroke="#8b949e" stroke-width="1.2"><animate attributeName="r" values="10.8;12.1;10.8" dur="3.6s" repeatCount="indefinite"/></circle>
+<circle cx="943.6" cy="343.2" r="5.4" fill="#8b949e" fill-opacity=".28" stroke="#8b949e" stroke-width="1.2"><animate attributeName="r" values="5.4;6.0;5.4" dur="4.2s" repeatCount="indefinite"/></circle>
+<circle cx="348.4" cy="318.3" r="6.3" fill="#3572A5" fill-opacity=".28" stroke="#3572A5" stroke-width="1.2"><animate attributeName="r" values="6.3;7.1;6.3" dur="4.8s" repeatCount="indefinite"/></circle>
+<circle cx="180.8" cy="300.5" r="4.5" fill="#3572A5" fill-opacity=".28" stroke="#3572A5" stroke-width="1.2"><animate attributeName="r" values="4.5;5.0;4.5" dur="5.4s" repeatCount="indefinite"/></circle>
+<text x="600.0" y="122.6" class="m" font-size="9.5" fill="#7fa8b4" text-anchor="middle">cookie-clicker</text>
+<text x="906.9" y="311.7" class="m" font-size="9.5" fill="#7fa8b4" text-anchor="middle">comit_project</text>
+<text x="943.6" y="330.8" class="m" font-size="9.5" fill="#7fa8b4" text-anchor="end">MarysaUzumaki</text>
+<text x="348.4" y="338.6" class="m" font-size="9.5" fill="#7fa8b4" text-anchor="middle">goldapple</text>
+<text x="180.8" y="289.0" class="m" font-size="9.5" fill="#7fa8b4" text-anchor="middle">testpilot</text>
+<rect x="1" y="1" width="1198" height="418" rx="16" fill="none" stroke="#22d3ee" stroke-opacity=".22" stroke-width="1.2"/>
+</svg>

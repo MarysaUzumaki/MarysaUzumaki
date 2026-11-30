@@ -1,0 +1,57 @@
+name: Refresh profile assets
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every night, off the round hour so it does not queue with everyone else
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_assets.py"
+      - ".github/workflows/refresh.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-assets
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Render the profile assets from the GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_assets.py
+
+      - name: Validate the generated SVG
+        run: |
+          python - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          for path in sorted(pathlib.Path("assets").glob("*.svg")):
+              tree = ET.parse(path)
+              assert tree.getroot().get("viewBox"), f"{path}: no viewBox"
+              print(f"{path}: ok, {path.stat().st_size} bytes")
+          PY
+
+      - name: Commit only when something actually changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --staged --quiet; then
+            echo "assets unchanged, nothing to commit"
+          else
+            git commit -m "chore: refresh telemetry assets"
+            git push
+          fi
