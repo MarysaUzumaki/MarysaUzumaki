@@ -18,24 +18,24 @@
 <rect x="1" y="1" width="1198" height="318" rx="14" fill="url(#sgrid)"/>
 <g class="mono" font-size="10" fill="#4a7180" letter-spacing="2.2">
   <text x="42" y="42">TELEMETRY / LIVE FEED</text>
-  <text x="1158" y="42" text-anchor="end">GENERATED 2026-11-30</text>
+  <text x="1158" y="42" text-anchor="end">GENERATED 2026-12-01</text>
 </g>
 <line x1="42" y1="56" x2="1158" y2="56" stroke="url(#sedge)"/>
 <g class="mono">
 <text x="42" y="126" font-size="46" font-weight="700" fill="#eaf8fb">5</text><text x="42" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">REPOS</text>
 <text x="180" y="126" font-size="46" font-weight="700" fill="#eaf8fb">0</text><text x="180" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">STARS</text>
-<text x="300" y="126" font-size="34" font-weight="700" fill="#eaf8fb">15135</text><text x="300" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">COMMITS/Y</text>
-<text x="430" y="126" font-size="46" font-weight="700" fill="#a5f3fc">99</text><text x="430" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">STREAK</text>
-<text x="556" y="126" font-size="34" font-weight="700" fill="#f472b6">15141</text><text x="556" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">YEAR TOTAL</text>
+<text x="300" y="126" font-size="34" font-weight="700" fill="#eaf8fb">15268</text><text x="300" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">COMMITS/Y</text>
+<text x="430" y="126" font-size="46" font-weight="700" fill="#a5f3fc">100</text><text x="430" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">STREAK</text>
+<text x="556" y="126" font-size="34" font-weight="700" fill="#f472b6">15274</text><text x="556" y="150" font-size="9.5" fill="#4a7180" letter-spacing="1.8">YEAR TOTAL</text>
 </g>
 <text x="42" y="204" class="mono" font-size="10" fill="#4a7180" letter-spacing="1.8">LANGUAGE MIX</text>
 
-<rect x="42.0" y="214" width="383.1" height="9" rx="3" fill="#f1e05a" opacity=".9"/>
-<rect x="427.1" y="214" width="8.8" height="9" rx="0" fill="#8b949e" opacity=".9"/>
-<rect x="437.9" y="214" width="2.1" height="9" rx="0" fill="#3572A5" opacity=".9"/>
-<text x="78" y="262" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#f1e05a">&#9632;</tspan>  JavaScript 96%</text>
-<text x="78" y="278" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#8b949e">&#9632;</tspan>  Other 3%</text>
-<text x="78" y="294" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#3572A5">&#9632;</tspan>  Python 1%</text>
+<rect x="42.0" y="214" width="373.0" height="9" rx="3" fill="#f1e05a" opacity=".9"/>
+<rect x="417.0" y="214" width="13.2" height="9" rx="0" fill="#3572A5" opacity=".9"/>
+<rect x="432.2" y="214" width="7.8" height="9" rx="0" fill="#8b949e" opacity=".9"/>
+<text x="78" y="262" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#f1e05a">&#9632;</tspan>  JavaScript 94%</text>
+<text x="78" y="278" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#3572A5">&#9632;</tspan>  Python 4%</text>
+<text x="78" y="294" class="mono" font-size="10.5" fill="#7fa8b4"><tspan fill="#8b949e">&#9632;</tspan>  Other 2%</text>
 <text x="626" y="72" class="mono" font-size="10" fill="#4a7180" letter-spacing="2.2">CONTRIBUTION MAP / 52 WEEKS</text>
 <rect x="626" y="92" width="9" height="9" rx="2" fill="#22d3ee" opacity=".28"/>
 <rect x="638" y="92" width="9" height="9" rx="2" fill="#22d3ee" opacity=".28"/>
@@ -106,20 +106,19 @@
 <rect x="1125.4" y="234.8" width="8.2" height="11.2" rx="1" fill="#a5f3fc" fill-opacity="0.9"><title>915 contributions</title></rect>
 <rect x="1135.6" y="234.5" width="8.2" height="11.5" rx="1" fill="#a5f3fc" fill-opacity="0.9"><title>940 contributions</title></rect>
 <rect x="1145.8" y="234.0" width="8.2" height="12.0" rx="1" fill="#a5f3fc" fill-opacity="0.9"><title>980 contributions</title></rect>
-<text x="667" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">12</text>
-<text x="708" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">01</text>
-<text x="748" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">02</text>
-<text x="799" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">03</text>
-<text x="840" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">04</text>
-<text x="881" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">05</text>
-<text x="932" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">06</text>
-<text x="973" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">07</text>
-<text x="1013" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">08</text>
-<text x="1064" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">09</text>
-<text x="1105" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">10</text>
-<text x="1146" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">11</text>
+<text x="708" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">02</text>
+<text x="748" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">03</text>
+<text x="799" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">04</text>
+<text x="840" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">05</text>
+<text x="881" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">06</text>
+<text x="932" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">07</text>
+<text x="973" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">08</text>
+<text x="1013" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">09</text>
+<text x="1064" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">10</text>
+<text x="1105" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">11</text>
+<text x="1146" y="260" class="mono" font-size="8" fill="#4a7180" letter-spacing=".6">12</text>
 <line x1="626" y1="272" x2="1158" y2="272" stroke="#22d3ee" stroke-opacity=".12"/>
-<text x="626" y="292" class="mono" font-size="10" fill="#4a7180">BEST STREAK 99 DAYS</text>
+<text x="626" y="292" class="mono" font-size="10" fill="#4a7180">BEST STREAK 100 DAYS</text>
 <text x="1158" y="292" class="mono" font-size="10" fill="#4a7180" text-anchor="end">FOLLOWERS 1</text>
 <rect x="1" y="1" width="1198" height="318" rx="14" fill="none" stroke="url(#sedge)" stroke-width="1.3"/>
 </svg>
