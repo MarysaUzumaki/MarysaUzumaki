@@ -23,12 +23,12 @@
 <line x1="945.3" y1="288.2" x2="1024.4" y2="354.8" stroke="#22d3ee" stroke-opacity="0.17" stroke-width="1"/>
 <line x1="945.3" y1="288.2" x2="999.7" y2="400.0" stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1"/>
 <line x1="1024.4" y1="354.8" x2="999.7" y2="400.0" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1"/>
-<circle cx="600.0" cy="144.0" r="33.9" fill="#f1e05a" fill-opacity=".08"/><circle cx="600.0" cy="144.0" r="14.1" fill="#f1e05a" fill-opacity=".3" stroke="#f1e05a" stroke-width="1.3"><animate attributeName="r" values="14.1;16.1;14.1" dur="3.0s" repeatCount="indefinite"/></circle>
+<circle cx="600.0" cy="144.0" r="34.1" fill="#f1e05a" fill-opacity=".08"/><circle cx="600.0" cy="144.0" r="14.2" fill="#f1e05a" fill-opacity=".3" stroke="#f1e05a" stroke-width="1.3"><animate attributeName="r" values="14.2;16.2;14.2" dur="3.0s" repeatCount="indefinite"/></circle>
 <circle cx="945.3" cy="288.2" r="27.8" fill="#3572A5" fill-opacity=".08"/><circle cx="945.3" cy="288.2" r="11.6" fill="#3572A5" fill-opacity=".3" stroke="#3572A5" stroke-width="1.3"><animate attributeName="r" values="11.6;13.2;11.6" dur="3.5s" repeatCount="indefinite"/></circle>
 <circle cx="1024.4" cy="354.8" r="22.2" fill="#3572A5" fill-opacity=".08"/><circle cx="1024.4" cy="354.8" r="9.3" fill="#3572A5" fill-opacity=".3" stroke="#3572A5" stroke-width="1.3"><animate attributeName="r" values="9.3;10.6;9.3" dur="4.1s" repeatCount="indefinite"/></circle>
 <circle cx="999.7" cy="400.0" r="16.4" fill="#3572A5" fill-opacity=".08"/><circle cx="999.7" cy="400.0" r="6.8" fill="#3572A5" fill-opacity=".3" stroke="#3572A5" stroke-width="1.3"><animate attributeName="r" values="6.8;7.8;6.8" dur="4.7s" repeatCount="indefinite"/></circle>
 <circle cx="296.9" cy="330.0" r="27.0" fill="#8b949e" fill-opacity=".08"/><circle cx="296.9" cy="330.0" r="11.3" fill="#8b949e" fill-opacity=".3" stroke="#8b949e" stroke-width="1.3"><animate attributeName="r" values="11.3;12.8;11.3" dur="5.2s" repeatCount="indefinite"/></circle>
-<text x="600.0" y="120.9" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="middle">cookie-clicker</text>
+<text x="600.0" y="120.8" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="middle">cookie-clicker</text>
 <text x="945.3" y="315.8" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="end">MarysaUzumaki</text>
 <text x="1024.4" y="336.5" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="end">testpilot</text>
 <text x="999.7" y="422.8" class="mono" font-size="9.5" fill="#7fa8b4" text-anchor="end">goldapple</text>
