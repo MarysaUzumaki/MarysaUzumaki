@@ -4,7 +4,7 @@
 
 </div>
 
-<img src="assets/stats-bf0eed5a2c.svg" alt="Live GitHub telemetry" width="100%">
+<img src="assets/stats-74cdd2334d.svg" alt="Live GitHub telemetry" width="100%">
 
 <table>
 <tr>
