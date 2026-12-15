@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/hero-0e8a666699.svg" alt="Marysa Uzumaki" width="100%">
+<img src="assets/hero-9d6f41ad48.svg" alt="Marysa Uzumaki" width="100%">
 
 </div>
 
-<img src="assets/stats-92417e7509.svg" alt="Live GitHub telemetry" width="100%">
+<img src="assets/stats-c2133b95c7.svg" alt="Live GitHub telemetry" width="100%">
 
 <table>
 <tr>
@@ -65,7 +65,7 @@ Telegram-бот, который коммитит и пушит за вас. Сч
 </tr>
 </table>
 
-<img src="assets/constellation-5faa1ec2c0.svg" alt="Repository map" width="100%">
+<img src="assets/constellation-ec87290156.svg" alt="Repository map" width="100%">
 
 ---
 
