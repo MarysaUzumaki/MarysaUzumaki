@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/hero-afb26796bd.svg" alt="Marysa Uzumaki" width="100%">
+<img src="assets/hero-f32dc1b8ad.svg" alt="Marysa Uzumaki" width="100%">
 
 </div>
 
-<img src="assets/stats-51bd4250fd.svg" alt="Live GitHub telemetry" width="100%">
+<img src="assets/stats-7e87f2eaf9.svg" alt="Live GitHub telemetry" width="100%">
 
 <table>
 <tr>
